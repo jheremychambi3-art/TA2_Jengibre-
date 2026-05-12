@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inteligencia Comercial - Aduanas Exportación</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-ship"></i>
+                </div>
+                <h2>ADUANAS<br><span>DATA</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul id="sidebar-nav-list">
+                    <li class="active" data-target="dashboard-principal"><a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard Principal</a></li>
+                    <li data-target="analisis-mercados"><a href="#"><i class="fa-solid fa-earth-americas"></i> Análisis de Mercados</a></li>
+                    <li data-target="perfil-competitivo"><a href="#"><i class="fa-solid fa-chart-pie"></i> Perfil Competitivo</a></li>
+                    <li data-target="reportes-fob"><a href="#"><i class="fa-solid fa-file-invoice-dollar"></i> Reportes FOB</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gear"></i> Configuración</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Grupo+3&background=0D8ABC&color=fff" alt="User">
+                    <div>
+                        <strong>Grupo 3</strong>
+                        <span>Analista de Comercio</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar partidas, países, exportadores...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="date-selector" style="padding: 0; border: none;">
+                        <i class="fa-regular fa-calendar" style="margin-right: 5px; color: var(--text-muted);"></i>
+                        <select id="year-filter" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 8px; font-weight: 500; color: var(--text-muted); background: var(--card-bg); outline: none; cursor: pointer;">
+                            <option value="all">Todo el periodo (2019-2024)</option>
+                            <option value="2024">Año 2024</option>
+                            <option value="2023">Año 2023</option>
+                            <option value="2022">Año 2022</option>
+                            <option value="2021">Año 2021</option>
+                            <option value="2020">Año 2020</option>
+                            <option value="2019">Año 2019</option>
+                        </select>
+                    </div>
+                    <button class="icon-btn" id="theme-toggle" title="Cambiar Tema"><i class="fa-solid fa-moon"></i></button>
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="badge">3</span></button>
+                    <button class="btn-primary" id="export-btn"><i class="fa-solid fa-download"></i> Exportar Reporte</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper">
+                
+                <div class="page-header">
+                    <h1>Exportaciones de Jengibre (Kion) a EE.UU.</h1>
+                    <p>Análisis de mercado, competitividad y evolución de precios aduaneros.</p>
+                </div>
+
+                <!-- Contenedores de pestañas (Tabs) -->
+                <div id="dashboard-principal" class="tab-content active">
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-box-open"></i></div>
+                            <div class="kpi-data">
+                                <h3 id="kpi-title-1">Total Exportado (2024)</h3>
+                                <div class="kpi-value" id="kpi-val-1">$127.8M</div>
+                                <div class="kpi-trend positive" id="kpi-trend-1"><i class="fa-solid fa-arrow-trend-up"></i> +7.3% vs anterior</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                            <div class="kpi-data">
+                                <h3 id="kpi-title-2">Volumen Total (2024)</h3>
+                                <div class="kpi-value" id="kpi-val-2">80,000 Ton</div>
+                                <div class="kpi-trend positive" id="kpi-trend-2"><i class="fa-solid fa-arrow-trend-up"></i> +9.3% vs anterior</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-tag"></i></div>
+                            <div class="kpi-data">
+                                <h3 id="kpi-title-3">Precio FOB Promedio (2024)</h3>
+                                <div class="kpi-value" id="kpi-val-3">$1.60 / Kg</div>
+                                <div class="kpi-trend negative" id="kpi-trend-3"><i class="fa-solid fa-arrow-trend-down"></i> -1.8% vs anterior</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-trophy"></i></div>
+                            <div class="kpi-data">
+                                <h3>Cuota de Mercado Perú</h3>
+                                <div class="kpi-value">35.8%</div>
+                                <div class="kpi-trend positive"><i class="fa-solid fa-medal"></i> 1er Proveedor a USA</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        
+                        <!-- Chart 1: Evolución (Area) -->
+                        <div class="chart-card wide">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-chart-area"></i> Evolución Exportaciones Kion Peruano (2019-2024)</h3>
+                                <button class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="chartEvolucionArea"></canvas>
+                            </div>
+                            <div class="chart-interpretation" id="interp-g5"></div>
+                        </div>
+
+                        <!-- Chart 2: Importaciones Totales USA (Columnas) -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-chart-column"></i> Imp. Totales de Jengibre en EE.UU.</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="chartImportacionesUSA"></canvas>
+                            </div>
+                            <div class="chart-interpretation" id="interp-g1"></div>
+                        </div>
+
+                        <!-- Chart 3: Proveedores a USA (Barras) -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-chart-bar"></i> Principales Proveedores a EE.UU. (2023)</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="chartProveedores"></canvas>
+                            </div>
+                            <div class="chart-interpretation" id="interp-g2"></div>
+                        </div>
+
+                        <!-- Chart 4: Destinos (Circular) -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-chart-pie"></i> Destinos Exportación Kion Peruano (2023)</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="chartDestinos"></canvas>
+                            </div>
+                            <div class="chart-interpretation" id="interp-g3"></div>
+                        </div>
+
+                        <!-- Chart 5: Precios FOB (Lineas) -->
+                        <div class="chart-card wide">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-chart-line"></i> Evolución Precio FOB USD/Kg por Origen en EE.UU.</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="chartPreciosFOB"></canvas>
+                            </div>
+                            <div class="chart-interpretation" id="interp-g6"></div>
+                        </div>
+
+                        <!-- Chart 6: Competitividad (Radar) -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fa-solid fa-satellite-dish"></i> Perfil Competitivo en EE.UU.</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="chartCompetitividad"></canvas>
+                            </div>
+                            <div class="chart-interpretation" id="interp-g4"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Análisis de Mercados -->
+                <div id="analisis-mercados" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Análisis de Mercados</h2>
+                        <p>Información detallada sobre la cuota de mercado en EE.UU. y otros destinos.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-earth-americas info-icon"></i>
+                        <div class="info-text">
+                            <h3>Dinámica del Mercado</h3>
+                            <p>El mercado estadounidense es el principal destino para el kion peruano, absorbiendo aproximadamente el 42% del valor total exportado. Sin embargo, hay oportunidades emergentes en Países Bajos y España que podrían servir como hubs de distribución para Europa.</p>
+                            <br>
+                            <p><strong>Recomendación Estratégica:</strong> Mantener fuerte presencia en EE.UU. asegurando certificaciones FDA, y evaluar expansiones progresivas hacia el mercado europeo para diversificar riesgos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Perfil Competitivo -->
+                <div id="perfil-competitivo" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Perfil Competitivo</h2>
+                        <p>Comparación entre los principales competidores del jengibre (Perú, China, Brasil).</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-medal info-icon"></i>
+                        <div class="info-text">
+                            <h3>Ventaja Competitiva Peruana</h3>
+                            <p>Perú destaca frente a China y Brasil en <strong>Calidad y Certificaciones Orgánicas</strong>. El mercado estadounidense está dispuesto a pagar un premio (premium) por jengibre con certificaciones claras y trazabilidad.</p>
+                            <br>
+                            <p><strong>Estrategia de Diferenciación:</strong> No competir por precio con China, que domina en volumen masivo. Competir en nichos de alto valor, destacando el origen, prácticas sostenibles y perfiles organolépticos superiores del producto peruano.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Reportes FOB -->
+                <div id="reportes-fob" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Reportes de Precios FOB</h2>
+                        <p>Evolución de precios en aduanas y valoración del mercado libre a bordo (FOB).</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-money-bill-trend-up info-icon"></i>
+                        <div class="info-text">
+                            <h3>Evolución de Precios (USD/Kg)</h3>
+                            <p>A lo largo de los últimos 5 años, el jengibre peruano ha logrado mantener un precio FOB promedio por encima del de su principal competidor (China), con valores que fluctúan entre USD 1.80 y USD 2.11 por kilogramo. La estabilidad de precios en un mercado volátil es un fuerte indicador de lealtad comercial.</p>
+                            <br>
+                            <p><strong>Observación:</strong> Aunque India maneja precios más altos (+$4.00), esto se debe a nichos extremadamente específicos y procesados. El rango ideal para el jengibre fresco peruano está entre los $2.00 y $2.50 por kg orgánico.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Data and Script -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
